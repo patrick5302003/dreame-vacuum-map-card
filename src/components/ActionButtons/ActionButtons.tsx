@@ -1,10 +1,9 @@
-import { useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { ListVideo, Home } from 'lucide-react';
 import type { AreaSelectionMode, CleaningSelectionMode, StopAction } from '@/types/homeassistant';
 import { useTranslation, useButtonConfig } from '@/hooks';
 import { useEntity, useMachineState } from '@/contexts';
-import { DockPopup } from '@/components/DockPopup';
-import { shouldOpenDockPopup } from '@/utils/dockPopup';
-import { CleanButton, PauseButton, ResumeButton, StopButton, DockButton } from './components';
+import { PauseButton, ResumeButton, StopButton } from './components';
 
 interface ActionButtonsProps {
   selectedMode: CleaningSelectionMode;
@@ -18,48 +17,54 @@ interface ActionButtonsProps {
   onDock: () => void;
 }
 
+const SHORTCUT_ENTITY_ID = 'input_select.vacuum_shortcut_mode';
+
 export function ActionButtons({
-  selectedMode,
-  areaSelectionMode,
-  selectedRoomsCount,
-  selectedSpotsCount,
-  onClean,
   onPause,
   onResume,
   onStop,
-  onDock,
 }: ActionButtonsProps) {
-  const { t, getRoomCountTranslation } = useTranslation();
   const { getStopAction } = useButtonConfig();
   const entity = useEntity();
   const { phase, controls } = useMachineState();
-  const [dockPopupOpened, setDockPopupOpened] = useState(false);
 
   const stopAction = getStopAction();
-  const opensDockPopup = shouldOpenDockPopup(phase, entity.state);
 
-  const getCleanButtonText = (): string => {
-    switch (selectedMode) {
-      case 'room':
-        return getRoomCountTranslation(selectedRoomsCount);
-      case 'all':
-        return t('actions.clean_all');
-      case 'zone':
-        return t(areaSelectionMode === 'spot' ? 'actions.spot_clean' : 'actions.zone_clean');
-      default:
-        return t('actions.clean');
-    }
+  // 從 window 或 Home Assistant 全域實例取得 hass 狀態與 callService
+  const getHass = (): {
+    states?: Record<string, { state?: string; attributes?: { options?: string[] } }>;
+    callService?: (domain: string, service: string, data?: Record<string, unknown>) => Promise<unknown>;
+  } | undefined => {
+    const haEl = document.querySelector('home-assistant') as
+      | (HTMLElement & { hass?: ReturnType<typeof getHass> })
+      | null;
+    return haEl?.hass;
+  };
+
+  const hass = getHass();
+  const shortcutStateObj = hass?.states?.[SHORTCUT_ENTITY_ID];
+  const currentShortcut = shortcutStateObj?.state ?? '';
+  const shortcutOptions: string[] = Array.isArray(shortcutStateObj?.attributes?.options)
+    ? shortcutStateObj.attributes.options
+    : [];
+
+  const handleShortcutChange = (e: ChangeEvent<HTMLSelectElement>): void => {
+    const option = e.target.value;
+    if (!option || !hass?.callService) return;
+    void hass.callService('input_select', 'select_option', {
+      entity_id: SHORTCUT_ENTITY_ID,
+      option,
+    });
+  };
+
+  const handleReturnToBase = (): void => {
+    if (!hass?.callService) return;
+    void hass.callService('vacuum', 'return_to_base', {
+      entity_id: entity.entity_id || 'vacuum.l10s_ultra_l10s_ultra',
+    });
   };
 
   const handleStop = () => onStop(stopAction);
-  const hasRequiredSelection = selectedMode !== 'zone' || areaSelectionMode !== 'spot' || selectedSpotsCount > 0;
-  const handleDockClick = (): void => {
-    if (opensDockPopup) {
-      setDockPopupOpened(true);
-      return;
-    }
-    onDock();
-  };
 
   if (phase === 'cleaning') {
     return (
@@ -80,16 +85,36 @@ export function ActionButtons({
   }
 
   return (
-    <>
-      <div className="action-buttons">
-        <CleanButton
-          onClick={onClean}
-          text={getCleanButtonText()}
-          disabled={!controls.canStartCleaning || !hasRequiredSelection}
-        />
-        <DockButton onClick={handleDockClick} disabled={!controls.canDock && !opensDockPopup} />
+    <div className="action-buttons">
+      <div className="action-buttons__shortcut-wrap">
+        <ListVideo size={18} className="action-buttons__shortcut-icon" />
+        <select
+          aria-label="捷徑"
+          className="action-buttons__shortcut-select"
+          value={currentShortcut}
+          onChange={handleShortcutChange}
+          disabled={!shortcutStateObj || shortcutStateObj.state === 'unavailable'}
+        >
+          {!shortcutStateObj || shortcutStateObj.state === 'unavailable' ? (
+            <option value="">捷徑</option>
+          ) : (
+            shortcutOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))
+          )}
+        </select>
       </div>
-      <DockPopup opened={dockPopupOpened} onClose={() => setDockPopupOpened(false)} />
-    </>
+
+      <button
+        type="button"
+        className="action-buttons__return-dock"
+        onClick={handleReturnToBase}
+      >
+        <Home size={18} className="action-buttons__return-dock-icon" />
+        <span>回去充電</span>
+      </button>
+    </div>
   );
 }
