@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 import { ListVideo, Home } from 'lucide-react';
 import type { AreaSelectionMode, CleaningSelectionMode, StopAction } from '@/types/homeassistant';
-import { useTranslation, useButtonConfig } from '@/hooks';
+import { useButtonConfig } from '@/hooks';
 import { useEntity, useMachineState } from '@/contexts';
 import { PauseButton, ResumeButton, StopButton } from './components';
 
