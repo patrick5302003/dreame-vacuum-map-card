@@ -1,33 +1,33 @@
 .dreame-vacuum-card {
-  // Card tokens resolved from the active Home Assistant theme
-  --card-bg: var(--ha-card-background, var(--card-background-color, #fff));
-  --surface-bg: var(--card-background-color, #fff);
-  --surface-secondary: var(--secondary-background-color, #f0f0f0);
-  --surface-tertiary: var(--secondary-background-color, #e8e8e8);
-  --surface-bg-hover: color-mix(in srgb, var(--primary-text-color, #000) 8%, transparent);
-  --text-primary: var(--primary-text-color, #1a1a1a);
-  --text-primary-invert: var(--text-primary-color, #fff);
-  --text-secondary: var(--secondary-text-color, #666);
-  --text-tertiary: var(--disabled-text-color, #999);
-  --accent-color: var(--primary-color, #03a9f4);
-  --accent-color-hover: color-mix(in srgb, var(--accent-color) 85%, var(--primary-text-color, #000));
-  --accent-bg: color-mix(in srgb, var(--accent-color) 20%, transparent);
-  --accent-bg-hover: color-mix(in srgb, var(--accent-color) 30%, transparent);
-  --accent-bg-secondary: color-mix(in srgb, var(--accent-color) 10%, transparent);
-  --accent-bg-secondary-hover: color-mix(in srgb, var(--accent-color) 20%, transparent);
+  // NanCheng V5.7 Deep Blue Glassmorphism tokens
+  --card-bg: rgba(17, 28, 52, 0.84);
+  --surface-bg: rgba(17, 28, 52, 0.84);
+  --surface-secondary: rgba(24, 42, 68, 0.88);
+  --surface-tertiary: rgba(30, 52, 84, 0.90);
+  --surface-bg-hover: rgba(56, 189, 248, 0.16);
+  --text-primary: #f8fafc;
+  --text-primary-invert: #0f172a;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --accent-color: var(--primary-color, #38bdf8);
+  --accent-color-hover: color-mix(in srgb, var(--accent-color) 85%, #f8fafc);
+  --accent-bg: color-mix(in srgb, var(--accent-color) 22%, transparent);
+  --accent-bg-hover: color-mix(in srgb, var(--accent-color) 32%, transparent);
+  --accent-bg-secondary: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  --accent-bg-secondary-hover: color-mix(in srgb, var(--accent-color) 24%, transparent);
   --accent-bg-transparent: color-mix(in srgb, var(--accent-color) 20%, transparent);
-  --accent-shadow: color-mix(in srgb, var(--accent-color) 40%, transparent);
+  --accent-shadow: color-mix(in srgb, var(--accent-color) 35%, transparent);
   --accent-color-shadow-color: color-mix(in srgb, var(--accent-color) 25%, transparent);
-  --warning-shadow: color-mix(in srgb, var(--warning-color, #ffa600) 40%, transparent);
-  --error-color-hover: color-mix(in srgb, var(--error-color, #db4437) 85%, var(--primary-text-color, #000));
-  --error-shadow: color-mix(in srgb, var(--error-color, #db4437) 40%, transparent);
-  --border-color: var(--divider-color, #e0e0e0);
-  --overlay-bg: color-mix(in srgb, var(--primary-text-color, #000) 5%, transparent);
-  --card-shadow: rgba(0, 0, 0, 0.12);
-  --card-shadow-hover: rgba(0, 0, 0, 0.18);
-  --handle-shadow: rgba(0, 0, 0, 0.2);
-  --handle-bg: color-mix(in srgb, var(--primary-text-color, #000) 15%, transparent);
-  --backdrop-bg: rgba(0, 0, 0, 0.5);
+  --warning-shadow: color-mix(in srgb, var(--warning-color, #fbbf24) 40%, transparent);
+  --error-color-hover: color-mix(in srgb, var(--error-color, #f87171) 85%, #f8fafc);
+  --error-shadow: color-mix(in srgb, var(--error-color, #f87171) 40%, transparent);
+  --border-color: rgba(147, 197, 253, 0.25);
+  --overlay-bg: rgba(255, 255, 255, 0.05);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  --card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.38);
+  --handle-shadow: rgba(0, 0, 0, 0.35);
+  --handle-bg: rgba(147, 197, 253, 0.28);
+  --backdrop-bg: rgba(2, 6, 23, 0.65);
   --toggle-active: color-mix(in srgb, var(--accent-color) 25%, transparent);
   --toggle-active-border: var(--accent-color);
   --toggle-active-shadow-color: var(--accent-color-shadow-color);
@@ -38,14 +38,16 @@
   background: var(--card-bg);
   color: var(--text-primary);
   border: var(--ha-card-border-width, 1px) solid var(--ha-card-border-color, var(--border-color));
-  border-radius: var(--ha-card-border-radius, 0.75rem);
+  border-radius: var(--ha-card-border-radius, 22px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   overflow: hidden;
-  box-shadow: var(--ha-card-box-shadow, none);
+  box-shadow: var(--ha-card-box-shadow, var(--card-shadow));
   font-family: inherit;
 
   &__error {
     padding: 1.25rem;
-    color: var(--error-color, #db4437);
+    color: var(--error-color, #f87171);
     text-align: center;
     font-size: 0.875rem;
   }
@@ -53,7 +55,7 @@
   &__diagnostic {
     margin: 0 1.25rem;
     padding: 0.5rem 0.75rem;
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
     background: var(--surface-secondary);
     color: var(--text-secondary);
     font-size: 0.8125rem;
