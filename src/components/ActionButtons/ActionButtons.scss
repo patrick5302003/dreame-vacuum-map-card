@@ -3,14 +3,88 @@
   gap: 0.75rem;
   margin-top: 0.9375rem;
 
+  &__shortcut-wrap {
+    flex: 1.25;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(24, 42, 68, 0.92);
+    border: 0.0625rem solid rgba(56, 189, 248, 0.45);
+    border-radius: 0.875rem;
+    padding: 0 0.65rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: rgba(30, 52, 84, 0.96);
+    }
+  }
+
+  &__shortcut-icon {
+    color: #38bdf8;
+    flex-shrink: 0;
+    margin-right: 0.4rem;
+  }
+
+  &__shortcut-select {
+    width: 100%;
+    background: transparent;
+    color: #f8fafc;
+    border: none;
+    outline: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.575rem 0.25rem;
+    cursor: pointer;
+    font-family: inherit;
+
+    option {
+      background: #111c34;
+      color: #f8fafc;
+    }
+  }
+
+  &__return-dock {
+    flex: 1;
+    background: rgba(24, 42, 68, 0.92);
+    border: 0.0625rem solid rgba(52, 211, 153, 0.45);
+    border-radius: 0.875rem;
+    padding: 0.575rem 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: all 0.25s ease;
+    color: #f8fafc;
+    font-family: inherit;
+
+    &:hover:not(:disabled) {
+      border-color: rgba(52, 211, 153, 0.8);
+      background: rgba(22, 68, 58, 0.88);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__return-dock-icon {
+    color: #34d399;
+    flex-shrink: 0;
+  }
+
   &__clean,
   &__dock,
   &__pause,
   &__resume,
   &__stop {
     flex: 1;
-    background: var(--accent-bg); // Darker obsidian base
-    border: 0.0625rem solid var(--accent-bg); // Your base color as the "frame"
+    background: var(--accent-bg);
+    border: 0.0625rem solid var(--accent-bg);
     border-radius: 0.875rem;
     padding: 0.575rem;
     font-size: 0.9375rem;
@@ -25,7 +99,7 @@
 
     &--selected {
       transform: translateY(-0.125rem);
-      border: 0.0625rem solid var(--toggle-active-border); // Your base color as the "frame"
+      border: 0.0625rem solid var(--toggle-active-border);
       box-shadow:
         0 0.625rem 1.25rem var(--card-shadow-hover),
         0 0 0.75rem var(--accent-color-shadow-color) !important;
